@@ -1,0 +1,4 @@
+plugins:
+  discourse_a11y_enabled:
+    default: true
+    client: false

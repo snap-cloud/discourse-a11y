@@ -1,0 +1,3 @@
+en:
+  site_settings:
+    discourse_a11y_enabled: "Repair common accessibility problems in posts when they are cooked. Existing posts change only when they are rebaked."
