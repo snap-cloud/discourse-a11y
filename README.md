@@ -57,3 +57,7 @@ ruby test/cooked_fixer_test.rb
 ## Status
 
 Early draft. The fixer logic is covered by the standalone tests, but the plugin has not yet been run inside a Discourse instance.
+
+## License
+
+BSD 3-Clause. See [LICENSE](LICENSE).
