@@ -47,6 +47,33 @@ class CookedFixerTest < Minitest::Test
     assert_nil imgs[3]["alt"], "content images are left for a human"
   end
 
+  def test_heading_anchor_is_named_after_its_heading
+    doc = fix('<h2><a name="p-1-setup-1" class="anchor" href="#p-1-setup-1"></a>Setup</h2>')
+    assert_equal "Link to section: Setup", doc.at_css("a")["aria-label"]
+  end
+
+  def test_logo_and_image_preview_links_are_named_from_the_url
+    doc = fix('<a href="https://example.org/files/paper.pdf"><span class="pdf-onebox-logo"></span></a>' \
+              '<a class="onebox" href="https://cdn.example.org/a/b.png"><img src="https://cdn.example.org/a/b.png"></a>')
+    assert_equal "Link to example.org/files/paper.pdf", doc.css("a")[0]["aria-label"]
+    assert_equal "Link to cdn.example.org/a/b.png", doc.css("a")[1]["aria-label"]
+  end
+
+  def test_video_thumbnail_link_uses_the_video_title
+    doc = fix('<div class="lazy-video-container" data-video-title="Snap! demo"><a class="video-thumbnail" href="https://www.youtube.com/watch?v=x"><img class="youtube-thumbnail" src="t.jpg"></a></div>')
+    assert_equal "Video: Snap! demo", doc.at_css("a")["aria-label"]
+  end
+
+  def test_snap_project_thumbnail_link_is_named_after_the_project
+    doc = fix('<a href="https://snap.berkeley.edu/project?username=jo&amp;projectname=Maze%20Game"><img src="t.png" alt="" role="presentation"></a>')
+    assert_equal "Maze Game Snap! Project", doc.at_css("a")["aria-label"]
+  end
+
+  def test_links_that_already_have_a_name_are_untouched
+    doc = fix('<a href="/a">text</a><a href="/b"><img src="x.png" alt="Diagram"></a><a href="/c" title="T"></a><a href="/d" aria-label="L"></a>')
+    assert_equal [nil, nil, nil, "L"], doc.css("a").map { |a| a["aria-label"] }
+  end
+
   def test_empty_summary_is_labeled
     doc = fix("<details><summary>\n</summary><p>hi</p></details>")
     assert_equal "Details", doc.at_css("summary").text
