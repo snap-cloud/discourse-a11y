@@ -11,6 +11,10 @@ module DiscourseA11y
     SNAP_EMBED_HOSTS = %w[snap.berkeley.edu www.snap.berkeley.edu].freeze
     DEFAULT_SUMMARY = "Details"
 
+    # Images Discourse itself adds next to text that already names them: the
+    # site favicon in a link preview and the avatar in a quote header.
+    DECORATIVE_IMAGES = "img.site-icon, img.avatar"
+
     # Obsolete presentational elements and the element + inline style that
     # renders the same way.
     OBSOLETE_ELEMENTS = {
@@ -21,6 +25,7 @@ module DiscourseA11y
 
     def self.fix!(doc)
       title_iframes(doc)
+      hide_decorative_images(doc)
       label_empty_summaries(doc)
       mark_row_headers(doc)
       replace_obsolete_elements(doc)
@@ -35,6 +40,13 @@ module DiscourseA11y
           next unless iframe["title"].to_s.strip.empty?
           iframe["title"] = iframe_title(iframe["src"])
         end
+    end
+
+    # WCAG 1.1.1: an image with no alt attribute is announced by its file name.
+    # Decorative images get an empty alt so screen readers skip them. Images
+    # that already have an alt attribute, and all other images, are untouched.
+    def self.hide_decorative_images(doc)
+      doc.css(DECORATIVE_IMAGES).each { |img| img["alt"] = "" if img["alt"].nil? }
     end
 
     # "My Project Snap! Project" for Snap! embeds (the wording the Snap! site's

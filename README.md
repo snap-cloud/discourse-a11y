@@ -9,6 +9,7 @@ Forum posts are written by users, so their markup often fails accessibility chec
 | Problem | Fix | WCAG |
 |---|---|---|
 | `<iframe>` with no `title` | Adds a title. Snap! project embeds get "*project name* Snap! Project"; other iframes get "Embedded content from *host/path*". An existing title is kept. | 4.1.2 |
+| Link-preview favicons and quote avatars with no `alt` | Adds an empty `alt` so screen readers skip them. Content images are never touched. | 1.1.1 |
 | `[details]` with no title, which cooks to an empty `<summary>` | Labels it "Details". | 4.1.2 |
 | Table whose top-left header cell is blank | Markdown cannot express row headers. The blank corner becomes a plain `<td>`, column headers get `scope="col"`, and the first cell of each body row becomes `<th scope="row">`. Tables whose headers are all blank are left alone. | 1.3.1 |
 | Obsolete `<strike>`, `<big>`, `<center>` | Replaced with `<s>`, `<span style="font-size: larger">`, `<div style="text-align: center">`. | best practice |

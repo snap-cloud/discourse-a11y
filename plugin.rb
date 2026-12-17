@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # name: discourse-a11y
-# about: Repairs common accessibility problems in posts when they are cooked: untitled iframes, unlabeled details, tables with a blank corner cell, and obsolete elements
+# about: Repairs common accessibility problems in posts when they are cooked: untitled iframes, decorative images with no alt, unlabeled details, tables with a blank corner cell, and obsolete elements
 # version: 0.1.0
 # authors: michaelball
 # url: https://github.com/snap-cloud/discourse-a11y

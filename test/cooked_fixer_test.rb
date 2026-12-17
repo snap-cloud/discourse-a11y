@@ -38,6 +38,15 @@ class CookedFixerTest < Minitest::Test
     assert_equal "Embedded content", DiscourseA11y::CookedFixer.iframe_title(nil)
   end
 
+  def test_decorative_images_get_empty_alt
+    doc = fix('<img class="site-icon" src="f.ico"><img class="avatar" src="a.png"><img class="site-icon" alt="Snap!" src="f.ico"><img src="shot.png">')
+    imgs = doc.css("img")
+    assert_equal "", imgs[0]["alt"]
+    assert_equal "", imgs[1]["alt"]
+    assert_equal "Snap!", imgs[2]["alt"], "an existing alt is kept"
+    assert_nil imgs[3]["alt"], "content images are left for a human"
+  end
+
   def test_empty_summary_is_labeled
     doc = fix("<details><summary>\n</summary><p>hi</p></details>")
     assert_equal "Details", doc.at_css("summary").text
